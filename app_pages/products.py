@@ -123,8 +123,8 @@ def render():
     with top_left:
         _show_chart(
             _money_chart(by_revenue["product"].tolist(), by_revenue["revenue"].astype(float).tolist(),
-                         "PRODUTOS MAIS VENDIDOS", "product_revenue", "Ranking de produtos por receita total"),
-            "Ranking dos dez produtos com maior receita",
+                         "PRODUTOS COM MAIOR FATURAMENTO", "product_revenue", "Ranking de produtos por receita total"),
+            "Ranking dos dez produtos com maior faturamento",
             "product_revenue",
         )
     with top_right:
@@ -139,8 +139,8 @@ def render():
     with bottom_left:
         _show_chart(
             _ranking_chart(by_margin["product"].tolist(), by_margin["profit_percent"].astype(float).tolist(),
-                           "PRODUTOS/LUCRO %", "product_margin", "Ranking de margem por produto", "percent"),
-            "Ranking dos dez produtos por lucro percentual",
+                           "MARGEM DE LUCRO %", "product_margin", "Ranking de margem por produto", "percent"),
+            "Ranking dos dez produtos por margem de lucro sobre a receita",
             "product_margin",
         )
     with bottom_right:
