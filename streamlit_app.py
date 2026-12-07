@@ -6,8 +6,13 @@ from auth import add_session_controls, current_role
 st.set_page_config(page_title="Taqi Motos | Financeiro", page_icon="📊", layout="wide", initial_sidebar_state="expanded")
 role = current_role()
 st.session_state["app_role"] = role
-db.initialize()
-db.seed_initial_data()
+try:
+    db.initialize()
+    db.seed_initial_data()
+except Exception:
+    st.error("Não foi possível conectar ao banco de dados do app.")
+    st.info("Os dados não foram alterados. Tente atualizar a página; se o erro continuar, verifique o status do banco na nuvem.")
+    st.stop()
 
 if "app_dark_mode" not in st.session_state:
     st.session_state["app_dark_mode"] = False
