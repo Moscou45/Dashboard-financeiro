@@ -69,13 +69,25 @@ def render():
         "monthly_variation",
     )
 
+    payment_methods = [
+        "Cartão de crédito", "Cartão de débito", "Dinheiro", "Pix", "Transferência",
+    ]
     pay = transactions[(transactions.kind == "Receita") & transactions.payment_method.notna() & (transactions.payment_method != "")].copy()
     if pay.empty:
         st.info("Não há formas de pagamento classificadas nos lançamentos selecionados.")
     else:
-        pay_table = pay.pivot_table(index=pay.date.dt.month, columns="payment_method", values="amount", aggfunc="sum", fill_value=0).reindex(filtered.month, fill_value=0)
+        pay["payment_method"] = pay["payment_method"].where(
+            pay["payment_method"].isin(payment_methods), "Histórico sem classificação"
+        )
+        pay_table = pay.pivot_table(
+            index=pay.date.dt.month, columns="payment_method", values="amount",
+            aggfunc="sum", fill_value=0,
+        ).reindex(filtered.month, fill_value=0)
+        ordered_methods = [method for method in payment_methods if method in pay_table.columns]
+        if "Histórico sem classificação" in pay_table.columns:
+            ordered_methods.append("Histórico sem classificação")
         _show_chart(
-            payment_chart(filtered.month_label, [pay_table[column].tolist() for column in pay_table.columns], list(pay_table.columns)),
+            payment_chart(filtered.month_label, [pay_table[column].tolist() for column in ordered_methods], ordered_methods),
             "Valores mensais por forma de pagamento",
             "payment_methods",
         )
