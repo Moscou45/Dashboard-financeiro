@@ -209,6 +209,9 @@ def render():
             export_csv(visible, "Exportar resumo diário CSV", f"dfc_resumo_diario_{year}.csv")
 
 
+    _transaction_editor(transactions, can_edit, year)
+
+
 def _transaction_editor(transactions: pd.DataFrame, can_edit: bool, year: int):
     if not can_edit or transactions.empty:
         return
@@ -311,7 +314,5 @@ def _transaction_editor(transactions: pd.DataFrame, can_edit: bool, year: int):
             )
             st.dataframe(audit_view, hide_index=True, width="stretch")
 
-
-_transaction_editor(transactions, can_edit, year)
 
 render()
